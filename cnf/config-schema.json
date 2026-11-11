@@ -1,0 +1,41 @@
+{
+  "schema": "smartmet-config-schema/1",
+  "module": "engines.satellite",
+  "package": "smartmet-engine-satellite",
+  "format": "libconfig",
+  "doc": "Satellite engine: directories of satellite image files (GeoTIFF) by producer and parameter.",
+  "defs": {
+    "product": {
+      "type": "group",
+      "doc": "One product: the images of one producer and parameter.",
+      "settings": {
+        "producer": { "type": "string", "mandatory": true },
+        "parameter": { "type": "string", "mandatory": true, "doc": "Unique together with producer." },
+        "directory": { "type": "string", "mandatory": true, "format": "path", "pathBase": "absolute", "doc": "Directory of the images; a relative one is relative to rootdir." },
+        "pattern": { "type": "string", "mandatory": true, "format": "regex", "doc": "Regular expression of the file names." },
+        "title": { "type": "string", "defaultDoc": "the product name" },
+        "abstract": { "type": "string", "default": "" },
+        "refresh_interval_secs": { "type": "int", "default": 60, "min": 1, "rangeLevel": "error", "unit": "seconds", "doc": "Directory scan interval." },
+        "max_files": { "type": "int", "default": 200, "min": 0, "rangeLevel": "error", "doc": "Keep only this many newest images; 0 = all." },
+        "keywords": { "type": "array", "items": { "type": "string" } },
+        "bbox": {
+          "type": "array",
+          "items": { "type": "float" },
+          "minItems": 4,
+          "maxItems": 4,
+          "doc": "Bounding box [minx, miny, maxx, maxy]."
+        }
+      }
+    }
+  },
+  "root": {
+    "type": "group",
+    "settings": {
+      "disabled": { "type": "bool", "default": false, "doc": "Do not start the engine." },
+      "rootdir": { "type": "string", "format": "path", "pathBase": "absolute", "doc": "Base of relative product directories; required only if one is used." },
+      "maxthreads": { "type": "int", "default": 10, "min": 1, "rangeLevel": "error", "doc": "Threads reading the image metadata in the first scan." },
+      "min_file_age_secs": { "type": "int", "default": 30, "min": 0, "rangeLevel": "error", "unit": "seconds", "doc": "Files are read only after they have not changed for this long." },
+      "products": { "type": "group", "doc": "The products by name.", "map": { "node": { "$ref": "product" } } }
+    }
+  }
+}
