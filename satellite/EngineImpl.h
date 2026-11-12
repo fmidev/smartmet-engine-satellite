@@ -12,8 +12,12 @@
 
 #include "Config.h"
 #include "Engine.h"
+#include "ImageInfo.h"
 #include "Repository.h"
 #include "Scanner.h"
+#include <macgyver/CacheStats.h>
+#include <macgyver/DateTime.h>
+#include <cstddef>
 #include <memory>
 #include <string>
 

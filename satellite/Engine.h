@@ -36,6 +36,7 @@
 #include <macgyver/DateTime.h>
 #include <macgyver/Exception.h>
 #include <spine/SmartMetEngine.h>
+#include <cstddef>
 #include <optional>
 #include <string>
 #include <vector>
@@ -153,8 +154,6 @@ class Engine : public SmartMet::Spine::SmartMetEngine
 };
 
 // The actual implementation, internal to the engine
-
-class EngineImpl;
 
 }  // namespace Satellite
 }  // namespace Engine

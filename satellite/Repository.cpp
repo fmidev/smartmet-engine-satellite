@@ -7,7 +7,10 @@
 #include "Repository.h"
 #include <fmt/format.h>
 #include <macgyver/Exception.h>
+#include <iterator>
+#include <memory>
 #include <set>
+#include <utility>
 
 namespace SmartMet
 {

@@ -19,9 +19,14 @@
 // ======================================================================
 
 #include <engines/satellite/Engine.h>
+#include <engines/satellite/Image.h>
+#include <engines/satellite/ImageInfo.h>
+#include <macgyver/DateTime.h>
+#include <macgyver/Exception.h>
 #include <regression/tframe.h>
 #include <functional>
 #include <iostream>
+#include <optional>
 #include <string>
 
 using namespace SmartMet::Engine::Satellite;

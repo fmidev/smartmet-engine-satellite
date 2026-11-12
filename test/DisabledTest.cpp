@@ -11,12 +11,19 @@
  */
 // ======================================================================
 
+#include "../satellite/Engine.h"
+#include "../satellite/Image.h"
+#include "../satellite/ImageInfo.h"
 #include "Engine.h"
+#include <macgyver/DateTime.h>
+#include <macgyver/Exception.h>
 #include <regression/tframe.h>
 #include <spine/Options.h>
 #include <spine/Reactor.h>
 #include <functional>
 #include <iostream>
+#include <memory>
+#include <optional>
 #include <string>
 
 std::shared_ptr<SmartMet::Engine::Satellite::Engine> satellite;

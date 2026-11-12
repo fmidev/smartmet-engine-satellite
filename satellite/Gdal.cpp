@@ -5,19 +5,17 @@
 // ======================================================================
 
 #include "Gdal.h"
-#include <fmt/format.h>
 #include <fmt/ranges.h>
 #include <macgyver/Exception.h>
 #include <macgyver/Hash.h>
 #include <algorithm>
 #include <array>
+#include <chrono>
 #include <cmath>
 #include <cpl_conv.h>
-#include <cpl_error.h>
-#include <cpl_string.h>
+#include <cstddef>
+#include <cstdint>
 #include <filesystem>
-#include <gdal.h>
-#include <gdal_alg.h>
 #include <gdalwarper.h>
 #include <limits>
 #include <map>
@@ -25,6 +23,9 @@
 #include <mutex>
 #include <ogr_spatialref.h>
 #include <optional>
+#include <system_error>
+#include <utility>
+#include <vector>
 
 namespace SmartMet
 {

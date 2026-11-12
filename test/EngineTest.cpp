@@ -1,9 +1,10 @@
+#include "../satellite/Engine.h"
+#include "../satellite/EngineImpl.h"
+#include "../satellite/Image.h"
+#include "../satellite/ImageInfo.h"
+#include "../satellite/Product.h"
+#include "../satellite/Scanner.h"
 #include "Engine.h"
-// The tests reach into the internals as well: the engine is built here,
-// so the headers which are not installed are available too.
-#include "EngineImpl.h"
-#include "Product.h"
-#include "Scanner.h"
 #include <boost/algorithm/string/join.hpp>
 #include <fmt/format.h>
 #include <macgyver/DateTime.h>
@@ -11,16 +12,30 @@
 #include <regression/tframe.h>
 #include <spine/Options.h>
 #include <spine/Reactor.h>
+#include <algorithm>
+#include <array>
 #include <chrono>
 #include <cmath>
+#include <cstdlib>
+#include <exception>
 #include <filesystem>
 #include <fstream>
 #include <functional>
+#include <initializer_list>
 #include <iostream>
 #include <limits>
+#include <memory>
+#include <optional>
 #include <set>
+#include <string>
 #include <thread>
+#include <utility>
 #include <vector>
+// The tests reach into the internals as well: the engine is built here,
+// so the headers which are not installed are available too.
+#include "EngineImpl.h"
+#include "Product.h"
+#include "Scanner.h"
 
 using namespace std;
 

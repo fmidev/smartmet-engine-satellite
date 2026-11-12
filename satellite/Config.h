@@ -7,6 +7,7 @@
 #pragma once
 
 #include "Product.h"
+#include <filesystem>
 #include <libconfig.h++>
 #include <map>
 #include <string>

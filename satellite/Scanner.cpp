@@ -6,19 +6,24 @@
 
 #include "Scanner.h"
 #include "Gdal.h"
+#include "ImageInfo.h"
+#include "Repository.h"
 #include <fmt/format.h>
 #include <macgyver/Exception.h>
-#include <macgyver/StringConversion.h>
 #include <macgyver/ThreadName.h>
 #include <macgyver/TimeParser.h>
 #include <spine/Convenience.h>
 #include <sys/stat.h>
 #include <algorithm>
+#include <cctype>
+#include <exception>
 #include <functional>
 #include <iostream>
 #include <iterator>
+#include <memory>
 #include <optional>
 #include <set>
+#include <system_error>
 
 namespace SmartMet
 {

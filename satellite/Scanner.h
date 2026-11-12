@@ -28,19 +28,28 @@
 #pragma once
 
 #include "Product.h"
-#include "Repository.h"
+#include <boost/range/adaptors.hpp>
+#include <macgyver/DateTime.h>
 #include <atomic>
 #include <chrono>
 #include <condition_variable>
 #include <cstdint>
 #include <ctime>
+#include <filesystem>
+#include <iterator>
 #include <map>
 #include <mutex>
+#include <optional>
 #include <set>
 #include <string>
 #include <thread>
 #include <utility>
 #include <vector>
+
+namespace SmartMet::Engine::Satellite
+{
+class Repository;
+}  // namespace SmartMet::Engine::Satellite
 
 namespace SmartMet
 {

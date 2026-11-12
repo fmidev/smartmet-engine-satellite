@@ -13,8 +13,10 @@
 #include "ImageInfo.h"
 #include "Product.h"
 #include "ProductInfo.h"
+#include <macgyver/DateTime.h>
 #include <spine/Thread.h>
 #include <array>
+#include <cstddef>
 #include <map>
 #include <optional>
 #include <string>

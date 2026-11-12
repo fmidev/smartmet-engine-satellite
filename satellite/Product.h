@@ -14,9 +14,12 @@
 
 #include <boost/regex.hpp>
 #include <array>
+#include <cstddef>
 #include <filesystem>
+#include <iterator>
 #include <optional>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace SmartMet

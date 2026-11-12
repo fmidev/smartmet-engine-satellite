@@ -16,6 +16,7 @@
 
 #include "Image.h"
 #include "ImageInfo.h"
+#include <macgyver/DateTime.h>
 #include <string>
 
 namespace SmartMet

@@ -5,11 +5,16 @@
 // ======================================================================
 
 #include "Config.h"
+#include <boost/range/adaptors.hpp>
 #include <fmt/format.h>
 #include <macgyver/Exception.h>
 #include <spine/ConfigTools.h>
 #include <spine/Convenience.h>
+#include <array>
+#include <cstddef>
 #include <iostream>
+#include <optional>
+#include <vector>
 
 namespace SmartMet
 {

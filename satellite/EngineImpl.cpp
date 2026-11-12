@@ -6,11 +6,17 @@
 
 #include "EngineImpl.h"
 #include "Gdal.h"
+#include "Image.h"
+#include "Product.h"
+#include "ProductInfo.h"
 #include <macgyver/AnsiEscapeCodes.h>
 #include <macgyver/Exception.h>
 #include <spine/ConfigBase.h>
 #include <spine/Convenience.h>
 #include <iostream>
+#include <map>
+#include <utility>
+#include <vector>
 
 namespace SmartMet
 {
