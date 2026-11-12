@@ -5,7 +5,6 @@
 // ======================================================================
 
 #include "Config.h"
-#include <boost/range/adaptors.hpp>
 #include <fmt/format.h>
 #include <macgyver/Exception.h>
 #include <spine/ConfigTools.h>

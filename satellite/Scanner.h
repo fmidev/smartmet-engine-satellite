@@ -28,7 +28,6 @@
 #pragma once
 
 #include "Product.h"
-#include <boost/range/adaptors.hpp>
 #include <macgyver/DateTime.h>
 #include <atomic>
 #include <chrono>
