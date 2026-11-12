@@ -1,9 +1,5 @@
-#include "../satellite/Engine.h"
-#include "../satellite/EngineImpl.h"
 #include "../satellite/Image.h"
 #include "../satellite/ImageInfo.h"
-#include "../satellite/Product.h"
-#include "../satellite/Scanner.h"
 #include "Engine.h"
 #include <boost/algorithm/string/join.hpp>
 #include <fmt/format.h>

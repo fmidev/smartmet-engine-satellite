@@ -11,7 +11,6 @@
  */
 // ======================================================================
 
-#include "../satellite/Engine.h"
 #include "../satellite/Image.h"
 #include "../satellite/ImageInfo.h"
 #include "Engine.h"
