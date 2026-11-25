@@ -417,6 +417,23 @@ void Scanner::list(Directory& theDirectory, std::time_t theTime)
     names.emplace(name, std::move(file));
   }
 
+  // A failed listing tells nothing of what is in the directory, for example when the process
+  // is out of file descriptors. The known files are kept as they were, and since the
+  // directory time is not updated the listing is tried again at the next tick.
+
+  if (error)
+  {
+    for (auto& [name, file] : names)
+    {
+      auto known = theDirectory.names.find(name);
+      if (known != theDirectory.names.end())
+        known->second = std::move(file);
+      else
+        theDirectory.waiting.erase(name);
+    }
+    return;
+  }
+
   // Deleted files. The moved-from entries of the known names are still
   // in the old map, hence the lookup is in the new one.
 

@@ -1448,6 +1448,89 @@ void young_file_waits()
 }
 
 // ----------------------------------------------------------------------
+/*!
+ * \brief A directory which cannot be listed keeps its images
+ *
+ * A listing may fail although the directory is there, for example when
+ * the process is out of file descriptors or a network disk has a
+ * hiccup. Here the read permission is removed, which leaves the
+ * directory visible to stat(). A failed listing is not an empty
+ * directory: the images must stay, and the directory must be listed
+ * again later even if nothing new arrives.
+ */
+// ----------------------------------------------------------------------
+
+void unlistable_directory()
+{
+  const char* dir = getenv("SATELLITE_SCAN_DIR");
+  if (dir == nullptr)
+    TEST_FAILED("SATELLITE_SCAN_DIR is not set");
+
+  auto source = find_image(series_product, {}, Fmi::TimeDuration(0, 0, 0));
+  if (!source)
+    TEST_FAILED("No image available for '" + name_of(series_product) + "'");
+
+  const auto count = []()
+  { return satellite->imageCount(livescan_product.first, livescan_product.second); };
+
+  const auto wait_for = [&](std::size_t wanted)
+  {
+    for (int i = 0; i < 100; i++)
+    {
+      if (count() == wanted)
+        return true;
+      std::this_thread::sleep_for(std::chrono::milliseconds(200));
+    }
+    return false;
+  };
+
+  if (count() != 0)
+    TEST_FAILED("The live scan directory was not empty at the start");
+
+  const std::filesystem::path scandir(dir);
+  const std::filesystem::path target = scandir / "20230929_2100_Meteosat-10_fog_rgb_ir.tif";
+
+  std::filesystem::copy_file(
+      source->path, target, std::filesystem::copy_options::overwrite_existing);
+
+  if (!wait_for(1))
+  {
+    std::filesystem::remove(target);
+    TEST_FAILED("The new file was not noticed within 20 seconds");
+  }
+
+  // No listing, and a new modification time so that the scanner wants one. The scan interval
+  // is one second.
+  using std::filesystem::perms;
+  std::filesystem::permissions(scandir, perms::owner_write | perms::owner_exec);
+  std::filesystem::last_write_time(
+      scandir, std::filesystem::last_write_time(scandir) - std::chrono::seconds(10));
+
+  std::this_thread::sleep_for(std::chrono::seconds(3));
+  const auto while_unlistable = count();
+
+  // Listing works again, with the modification time the scanner has already seen
+  std::filesystem::permissions(scandir, perms::owner_all);
+
+  std::this_thread::sleep_for(std::chrono::seconds(3));
+  const auto afterwards = count();
+
+  std::filesystem::remove(target);
+  const bool forgotten = wait_for(0);
+
+  if (while_unlistable != 1)
+    TEST_FAILED(fmt::format("{} images while the directory could not be listed, expected 1",
+                            while_unlistable));
+  if (afterwards != 1)
+    TEST_FAILED(fmt::format("{} images after the directory could be listed again, expected 1",
+                            afterwards));
+  if (!forgotten)
+    TEST_FAILED("The deleted file was not forgotten within 20 seconds");
+
+  TEST_PASSED();
+}
+
+// ----------------------------------------------------------------------
 
 class tests : public tframe::tests
 {
@@ -1480,6 +1563,7 @@ class tests : public tframe::tests
     TEST(late_directory);
     TEST(unreadable_file_retried);
     TEST(young_file_waits);
+    TEST(unlistable_directory);
     TEST(warp_speed);
   }
 
