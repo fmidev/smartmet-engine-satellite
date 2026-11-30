@@ -13,6 +13,7 @@
 #include <chrono>
 #include <cmath>
 #include <cpl_conv.h>
+#include <cpl_error.h>
 #include <cstddef>
 #include <cstdint>
 #include <filesystem>
@@ -435,7 +436,8 @@ std::string target_wkt(const std::string& theCrs)
     OGRSpatialReference srs;
     if (srs.SetFromUserInput(theCrs.c_str()) != OGRERR_NONE)
       throw Fmi::Exception(BCP, "Failed to parse the target projection")
-          .addParameter("CRS", theCrs);
+          .addParameter("CRS", theCrs)
+          .addParameter("GDAL error", CPLGetLastErrorMsg());
     char* tmp = nullptr;
     srs.exportToWkt(&tmp);
     if (tmp != nullptr)
@@ -470,10 +472,12 @@ void set_target_georeference(GDALDatasetH dst,
   std::array<double, 6> geotransform{theOptions.bbox[0], dx, 0, theOptions.bbox[3], 0, -dy};
 
   if (GDALSetGeoTransform(dst, geotransform.data()) != CE_None)
-    throw Fmi::Exception(BCP, "Failed to set the target geotransform");
+    throw Fmi::Exception(BCP, "Failed to set the target geotransform")
+        .addParameter("GDAL error", CPLGetLastErrorMsg());
 
   if (GDALSetProjection(dst, theWkt.c_str()) != CE_None)
-    throw Fmi::Exception(BCP, "Failed to set the target projection");
+    throw Fmi::Exception(BCP, "Failed to set the target projection")
+        .addParameter("GDAL error", CPLGetLastErrorMsg());
 }
 
 // ----------------------------------------------------------------------
@@ -554,7 +558,8 @@ void execute_warp(GDALWarpOptions* theOptions,
   {
     GDALDestroyWarpOptions(theOptions);
     throw Fmi::Exception(BCP, "Failed to create the coordinate transformation")
-        .addParameter("Path", thePath);
+        .addParameter("Path", thePath)
+        .addParameter("GDAL error", CPLGetLastErrorMsg());
   }
 
   theOptions->pfnTransformer = GDALGenImgProjTransform;
@@ -780,7 +785,8 @@ Image warp(const ImageInfo& theImage, const WarpOptions& theOptions)
     DatasetPtr dst(
         GDALCreate(memdriver, "", theOptions.width, theOptions.height, 0, GDT_Byte, nullptr));
     if (!dst)
-      throw Fmi::Exception(BCP, "Failed to create the target image");
+      throw Fmi::Exception(BCP, "Failed to create the target image")
+          .addParameter("GDAL error", CPLGetLastErrorMsg());
 
     const int pixeloffset = 4;
     const int lineoffset = 4 * theOptions.width;
@@ -803,7 +809,8 @@ Image warp(const ImageInfo& theImage, const WarpOptions& theOptions)
       CSLDestroy(options);
 
       if (err != CE_None)
-        throw Fmi::Exception(BCP, "Failed to add a band to the target image");
+        throw Fmi::Exception(BCP, "Failed to add a band to the target image")
+            .addParameter("GDAL error", CPLGetLastErrorMsg());
     }
 
     GDALSetRasterColorInterpretation(GDALGetRasterBand(dst.get(), 4), GCI_AlphaBand);
@@ -892,7 +899,8 @@ ValueImage warpValues(const ImageInfo& theImage, const WarpOptions& theOptions)
     DatasetPtr dst(
         GDALCreate(memdriver, "", theOptions.width, theOptions.height, 0, GDT_Float32, nullptr));
     if (!dst)
-      throw Fmi::Exception(BCP, "Failed to create the target image");
+      throw Fmi::Exception(BCP, "Failed to create the target image")
+          .addParameter("GDAL error", CPLGetLastErrorMsg());
 
     {
       char** options = nullptr;
@@ -904,7 +912,8 @@ ValueImage warpValues(const ImageInfo& theImage, const WarpOptions& theOptions)
       CSLDestroy(options);
 
       if (err != CE_None)
-        throw Fmi::Exception(BCP, "Failed to add a band to the target image");
+        throw Fmi::Exception(BCP, "Failed to add a band to the target image")
+            .addParameter("GDAL error", CPLGetLastErrorMsg());
     }
 
     set_target_georeference(dst.get(), theOptions, dst_wkt);
