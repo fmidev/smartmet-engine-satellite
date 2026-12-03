@@ -3,7 +3,7 @@
 %define SPECNAME smartmet-engine-%{DIRNAME}
 Summary: SmartMet satellite engine
 Name: %{SPECNAME}
-Version: 26.12.2
+Version: 26.12.3
 Release: 1%{?dist}.fmi
 License: MIT
 Group: SmartMet/Engines
@@ -29,8 +29,8 @@ BuildRequires: rpm-build
 BuildRequires: gcc-c++
 BuildRequires: make
 BuildRequires: %{smartmet_boost}-devel
-BuildRequires: smartmet-library-spine-devel >= 26.12.2
-BuildRequires: smartmet-library-macgyver-devel >= 26.12.2
+BuildRequires: smartmet-library-spine-devel >= 26.12.3
+BuildRequires: smartmet-library-macgyver-devel >= 26.12.3
 BuildRequires: smartmet-utils-devel >= 26.9.3
 BuildRequires: libconfig17-devel
 BuildRequires: %{smartmet_fmt_devel}
@@ -40,8 +40,8 @@ BuildRequires: gdal312-devel
 #TestRequires: smartmet-library-regression
 Requires: %{smartmet_boost}-thread
 Requires: %{smartmet_boost}-regex
-Requires: smartmet-library-spine >= 26.12.2
-Requires: smartmet-library-macgyver >= 26.12.2
+Requires: smartmet-library-spine >= 26.12.3
+Requires: smartmet-library-macgyver >= 26.12.3
 Requires: libconfig17
 Requires: %{smartmet_fmt}
 Requires: gdal312-libs
@@ -56,8 +56,8 @@ Summary: SmartMet %{SPECNAME} development headers
 Group: SmartMet/Development
 Provides: %{SPECNAME}-devel
 Requires: %{SPECNAME} = %{version}-%{release}
-Requires: smartmet-library-spine-devel >= 26.12.2
-Requires: smartmet-library-macgyver-devel >= 26.12.2
+Requires: smartmet-library-spine-devel >= 26.12.3
+Requires: smartmet-library-macgyver-devel >= 26.12.3
 Requires: %{smartmet_boost}-devel
 %description -n %{SPECNAME}-devel
 SmartMet %{SPECNAME} development headers.
@@ -85,6 +85,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/smartmet/engines/%{DIRNAME}/*.h
 
 %changelog
+* Thu Dec 3 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.3-1.fmi
+- Repackaged due to the ABI change of the date library in macgyver
+
 * Wed Dec 02 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.2-1.fmi
 - The images of a directory are kept when its listing fails
 
