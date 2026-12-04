@@ -72,6 +72,8 @@ install:
 	done
 	@mkdir -p $(enginedir)
 	$(INSTALL_PROG) $(LIBFILE) $(enginedir)/$(LIBFILE)
+	@mkdir -p $(datadir)/smartmet/config-schema
+	$(INSTALL_DATA) cnf/config-schema.json $(datadir)/smartmet/config-schema/engines.satellite.json
 
 test:
 	$(MAKE) -C test test
