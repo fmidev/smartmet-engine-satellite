@@ -51,7 +51,6 @@ class Engine : public SmartMet::Spine::SmartMetEngine
 {
  public:
   Engine() = default;
-  ~Engine() override = default;
 
   Engine(const Engine&) = delete;
   Engine& operator=(const Engine&) = delete;
