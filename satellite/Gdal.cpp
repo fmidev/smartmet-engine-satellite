@@ -6,6 +6,7 @@
 
 #include "Gdal.h"
 #include <fmt/ranges.h>
+#include <gis/GdalRegister.h>
 #include <macgyver/Exception.h>
 #include <macgyver/Hash.h>
 #include <algorithm>
@@ -606,8 +607,7 @@ void execute_warp(GDALWarpOptions* theOptions,
 
 void initialize()
 {
-  static std::once_flag flag;
-  std::call_once(flag, []() { GDALAllRegister(); });
+  Fmi::gdalRegisterAll();
 }
 
 // ----------------------------------------------------------------------

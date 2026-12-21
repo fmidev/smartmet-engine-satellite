@@ -11,6 +11,7 @@ DEFINES = -DUNIX -D_REENTRANT
 LIBS += $(PREFIX_LDFLAGS) \
 	$(REQUIRED_LIBS) \
 	-lsmartmet-spine \
+	-lsmartmet-gis \
 	-lsmartmet-macgyver \
 	-lboost_thread \
 	-lboost_regex \

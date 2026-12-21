@@ -30,6 +30,7 @@ BuildRequires: gcc-c++
 BuildRequires: make
 BuildRequires: %{smartmet_boost}-devel
 BuildRequires: smartmet-library-spine-devel >= 26.12.3
+BuildRequires: smartmet-library-gis-devel >= 26.12.18
 BuildRequires: smartmet-library-macgyver-devel >= 26.12.3
 BuildRequires: smartmet-utils-devel >= 26.9.3
 BuildRequires: libconfig17-devel
@@ -41,6 +42,7 @@ BuildRequires: gdal312-devel
 Requires: %{smartmet_boost}-thread
 Requires: %{smartmet_boost}-regex
 Requires: smartmet-library-spine >= 26.12.3
+Requires: smartmet-library-gis >= 26.12.18
 Requires: smartmet-library-macgyver >= 26.12.3
 Requires: libconfig17
 Requires: %{smartmet_fmt}
