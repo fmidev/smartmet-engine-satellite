@@ -3,7 +3,7 @@
 %define SPECNAME smartmet-engine-%{DIRNAME}
 Summary: SmartMet satellite engine
 Name: %{SPECNAME}
-Version: 26.12.11
+Version: 26.12.21
 Release: 1%{?dist}.fmi
 License: MIT
 Group: SmartMet/Engines
@@ -30,7 +30,7 @@ BuildRequires: gcc-c++
 BuildRequires: make
 BuildRequires: %{smartmet_boost}-devel
 BuildRequires: smartmet-library-spine-devel >= 26.12.3
-BuildRequires: smartmet-library-gis-devel >= 26.12.18
+BuildRequires: smartmet-library-gis-devel >= 26.12.21-2
 BuildRequires: smartmet-library-macgyver-devel >= 26.12.3
 BuildRequires: smartmet-utils-devel >= 26.9.3
 BuildRequires: libconfig17-devel
@@ -42,7 +42,7 @@ BuildRequires: gdal312-devel
 Requires: %{smartmet_boost}-thread
 Requires: %{smartmet_boost}-regex
 Requires: smartmet-library-spine >= 26.12.3
-Requires: smartmet-library-gis >= 26.12.18
+Requires: smartmet-library-gis >= 26.12.21-2
 Requires: smartmet-library-macgyver >= 26.12.3
 Requires: libconfig17
 Requires: %{smartmet_fmt}
@@ -90,6 +90,10 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/smartmet/engines/%{DIRNAME}/*.h
 
 %changelog
+* Mon Dec 21 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.21-1.fmi
+- Register the GDAL drivers through Fmi::gdalRegisterAll(): concurrent GDALAllRegister() calls from parallel engine and plugin threads corrupted the heap
+- Link with smartmet-library-gis for it
+
 * Fri Dec 11 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.11-1.fmi
 - Removed redundant destructor declarations
 
